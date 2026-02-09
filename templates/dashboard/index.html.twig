@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Boards{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>My Boards</h1>
+        <a href="{{ path('app_board_new') }}" class="btn btn-primary">+ New Board</a>
+    </div>
+
+    {% if boards is empty %}
+        <div class="empty-state">
+            <p>You don't have any boards yet.</p>
+            <a href="{{ path('app_board_new') }}" class="btn btn-primary">Create your first board</a>
+        </div>
+    {% else %}
+        <div class="board-grid">
+            {% for board in boards %}
+                <div class="board-card">
+                    <a href="{{ path('app_board_show', {id: board.id}) }}" class="board-card-link">
+                        <h3>{{ board.name }}</h3>
+                        {% if board.description %}
+                            <p>{{ board.description|u.truncate(100) }}</p>
+                        {% endif %}
+                        <div class="board-card-meta">
+                            <span>{{ board.columns|length }} columns</span>
+                            <span>Updated {{ board.updatedAt|date('M d, Y') }}</span>
+                        </div>
+                    </a>
+                    <div class="board-card-actions">
+                        <a href="{{ path('app_board_edit', {id: board.id}) }}" class="btn btn-sm">Edit</a>
+                        <form method="post" action="{{ path('app_board_delete', {id: board.id}) }}" class="inline-form" onsubmit="return confirm('Delete this board and all its data?')">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete-board-' ~ board.id) }}">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

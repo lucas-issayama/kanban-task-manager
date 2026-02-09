@@ -1,0 +1,21 @@
+<div class="task-card" draggable="true" data-drag-drop-target="task" data-task-id="{{ task.id }}">
+    <div class="task-card-header">
+        <span class="priority-badge priority-{{ task.priority }}">{{ task.priority }}</span>
+        {% if task.dueDate %}
+            <span class="task-due-date {% if task.dueDate < date() %}overdue{% endif %}">
+                {{ task.dueDate|date('M d') }}
+            </span>
+        {% endif %}
+    </div>
+    <h4 class="task-title">{{ task.title }}</h4>
+    {% if task.description %}
+        <p class="task-description">{{ task.description|u.truncate(80) }}</p>
+    {% endif %}
+    <div class="task-card-actions">
+        <a href="{{ path('app_task_edit', {id: task.id}) }}" class="btn btn-xs">Edit</a>
+        <form method="post" action="{{ path('app_task_delete', {id: task.id}) }}" class="inline-form" onsubmit="return confirm('Delete this task?')">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete-task-' ~ task.id) }}">
+            <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+        </form>
+    </div>
+</div>

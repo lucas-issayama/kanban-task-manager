@@ -1,0 +1,18 @@
+<div class="kanban-column" data-drag-drop-target="column" data-column-id="{{ column.id }}">
+    <div class="kanban-column-header" {% if column.color %}style="border-top: 3px solid {{ column.color }}"{% endif %}>
+        <h3>{{ column.name }} <span class="task-count">({{ column.tasks|length }})</span></h3>
+        <div class="column-actions">
+            <a href="{{ path('app_task_new', {columnId: column.id}) }}" class="btn btn-sm btn-add" title="Add task">+</a>
+            <a href="{{ path('app_column_edit', {boardId: column.board.id, id: column.id}) }}" class="btn btn-sm" title="Edit column">&#9998;</a>
+            <form method="post" action="{{ path('app_column_delete', {boardId: column.board.id, id: column.id}) }}" class="inline-form" onsubmit="return confirm('Delete this column and all its tasks?')">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-column-' ~ column.id) }}">
+                <button type="submit" class="btn btn-sm btn-danger" title="Delete column">&times;</button>
+            </form>
+        </div>
+    </div>
+    <div class="kanban-task-list" data-drag-drop-target="taskList" data-column-id="{{ column.id }}">
+        {% for task in column.tasks %}
+            {% include 'task/_task_card.html.twig' %}
+        {% endfor %}
+    </div>
+</div>

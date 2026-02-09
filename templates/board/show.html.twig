@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ board.name }}{% endblock %}
+
+{% block body %}
+<div class="board-view">
+    <div class="board-header">
+        <div>
+            <h1>{{ board.name }}</h1>
+            {% if board.description %}
+                <p class="board-description">{{ board.description }}</p>
+            {% endif %}
+        </div>
+        <div class="board-header-actions">
+            <a href="{{ path('app_column_new', {boardId: board.id}) }}" class="btn btn-sm">+ Column</a>
+            <a href="{{ path('app_board_edit', {id: board.id}) }}" class="btn btn-sm">Edit Board</a>
+            <a href="{{ path('app_dashboard') }}" class="btn btn-sm">Back</a>
+        </div>
+    </div>
+
+    <div class="kanban-board" data-controller="drag-drop">
+        {% for column in board.columns %}
+            {% include 'board_column/_column.html.twig' %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
